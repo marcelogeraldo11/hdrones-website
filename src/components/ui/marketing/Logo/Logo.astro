@@ -2,18 +2,15 @@
 /**
  * Logo Component
  *
- * To customize: Replace the SVG files in src/assets/branding/
- * - logomark.svg       → Icon for light backgrounds
- * - logomark-dark.svg  → Icon for dark backgrounds
- * - logo-full.svg      → Full logo for light backgrounds
- * - logo-full-dark.svg → Full logo for dark backgrounds
+ * Uses HDRONES branding from src/assets/branding/
+ * - logoblanco.webp            → Logo for light backgrounds (white bg)
+ * - logohdronessinfondo.webp   → Logo for dark backgrounds (transparent bg)
  */
 import siteConfig from '@/config/site.config';
+import { Image } from 'astro:assets';
 
-import logomark from '@/assets/branding/logomark.svg';
-import logomarkDark from '@/assets/branding/logomark-dark.svg';
-import logoFull from '@/assets/branding/logo-full.svg';
-import logoFullDark from '@/assets/branding/logo-full-dark.svg';
+import logoLight from '@/assets/branding/logoblanco.webp';
+import logoDark from '@/assets/branding/logohdronessinfondo.webp';
 
 interface Props {
   /** Size preset */
@@ -33,15 +30,12 @@ const {
   class: className,
 } = Astro.props;
 
-const lightLogo = variant === 'full' ? logoFull : logomark;
-const darkLogo = variant === 'full' ? logoFullDark : logomarkDark;
-
 const sizeClasses: Record<string, string> = {
-  sm: 'h-5 w-5',
-  md: 'h-6 w-6',
-  lg: 'h-8 w-8',
-  xl: 'h-12 w-12',
-  '2xl': 'h-24 w-24',
+  sm: 'h-8 w-auto',
+  md: 'h-10 w-auto',
+  lg: 'h-14 w-auto',
+  xl: 'h-20 w-auto',
+  '2xl': 'h-32 w-auto',
 };
 
 const sizeClass = sizeClasses[size] || sizeClasses.md;
@@ -49,23 +43,29 @@ const sizeClass = sizeClasses[size] || sizeClasses.md;
 
 <span class:list={['inline-block', className]}>
   {forceDark ? (
-    <img
-      src={darkLogo.src}
+    <Image
+      src={logoDark}
       alt={siteConfig.branding.logo.alt}
       class:list={[sizeClass]}
+      widths={[100, 200, 400]}
+      sizes="(max-width: 768px) 100px, 200px"
     />
   ) : (
     <Fragment>
-      <img
-        src={lightLogo.src}
+      <Image
+        src={logoLight}
         alt={siteConfig.branding.logo.alt}
         class:list={[sizeClass, 'block dark:hidden']}
+        widths={[100, 200, 400]}
+        sizes="(max-width: 768px) 100px, 200px"
       />
-      <img
-        src={darkLogo.src}
+      <Image
+        src={logoDark}
         alt=""
         class:list={[sizeClass, 'hidden dark:block']}
         aria-hidden="true"
+        widths={[100, 200, 400]}
+        sizes="(max-width: 768px) 100px, 200px"
       />
     </Fragment>
   )}
