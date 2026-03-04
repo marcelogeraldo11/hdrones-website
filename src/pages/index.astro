@@ -5,15 +5,109 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import CTA from '@/components/ui/marketing/CTA/CTA.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
+import Select from '@/components/ui/form/Select/Select.astro';
+import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
 import AnimatedCounter from '@/components/patterns/AnimatedCounter';
 import { Image } from 'astro:assets';
 import logoConAoc from '@/assets/branding/logoconaoc.jpg';
 import logoSec from '@/assets/branding/logosec.png';
+
+const featuredCourses = [
+  {
+    title: "CURSO AGRICULTURA DE PRECISION CON DRONES MULTIESPECTRALES",
+    date: "23 de marzo de 2026",
+    price: "$380.000",
+    slots: "2 Cupos Disponibles",
+    tag: "23 Mar",
+    icon: "scan-line",
+  },
+  {
+    title: "CURSO: GERENTE DE OPERACIONES DE DRONES",
+    price: "$600.000",
+    slots: "2 Cupos Disponibles",
+    tag: "",
+    icon: "briefcase",
+  },
+  {
+    title: "CURSO MANTENIMIENTO DE DRONES",
+    date: "8 de abril de 2026",
+    price: "$150.000",
+    originalPrice: "$240.000",
+    slots: "3 Cupos Disponibles",
+    tag: "08 Abr",
+    offer: true,
+    icon: "wrench",
+  },
+  {
+    title: "CURSO HABILITACION VUELO NOCTURNO CON DRONES",
+    date: "6 de marzo de 2026",
+    price: "$150.000",
+    slots: "2 Cupos Disponibles",
+    tag: "06 Mar",
+    icon: "moon",
+  },
+  {
+    title: "CURSO MANTENIMIENTO DE DRONES AGRICOLAS",
+    price: "$400.000",
+    slots: "2 Cupos Disponibles",
+    tag: "",
+    icon: "tractor",
+  },
+  {
+    title: "CURSO FOTOGRAMETRIA CON DRONES",
+    date: "6 de marzo de 2026",
+    price: "$240.000",
+    slots: "2 Cupos Disponibles",
+    tag: "06 Mar",
+    icon: "map-pin",
+  },
+];
+
+const clientLogos = [
+  "Arica La Paz", "AutoCentral", "Colegio Concepcion", "U. Austral",
+  "Sigdo Koppers", "MetaService", "Geocad", "Vias Chile",
+  "Telconor", "Papa Johns", "Geotest", "Echeverria Izquierdo",
+  "Veoli", "Sierra Gorda", "GYD", "CPV Consultores",
+  "U. Catolica Valpo", "Betanc",
+];
+
+const courseOptions = [
+  { value: "", label: "Selecciona un curso..." },
+  { value: "credencial-dgac", label: "Curso Credencial DGAC + Volar Drones" },
+  { value: "agricultura", label: "Curso Agricultura de Precision" },
+  { value: "fotogrametria", label: "Curso Fotogrametria con Drones" },
+  { value: "vuelo-nocturno", label: "Curso Habilitacion Vuelo Nocturno" },
+  { value: "mantenimiento", label: "Curso Mantenimiento de Drones" },
+  { value: "mantenimiento-agricola", label: "Curso Mantenimiento Drones Agricolas" },
+  { value: "gerente-operaciones", label: "Curso Gerente de Operaciones" },
+  { value: "otro", label: "Otro / Consulta general" },
+];
+
+const regionOptions = [
+  { value: "", label: "Selecciona tu region..." },
+  { value: "arica", label: "Arica y Parinacota" },
+  { value: "tarapaca", label: "Tarapaca" },
+  { value: "antofagasta", label: "Antofagasta" },
+  { value: "atacama", label: "Atacama" },
+  { value: "coquimbo", label: "Coquimbo" },
+  { value: "valparaiso", label: "Valparaiso" },
+  { value: "metropolitana", label: "Metropolitana" },
+  { value: "ohiggins", label: "O'Higgins" },
+  { value: "maule", label: "Maule" },
+  { value: "nuble", label: "Nuble" },
+  { value: "biobio", label: "Biobio" },
+  { value: "araucania", label: "La Araucania" },
+  { value: "los-rios", label: "Los Rios" },
+  { value: "los-lagos", label: "Los Lagos" },
+  { value: "aysen", label: "Aysen" },
+  { value: "magallanes", label: "Magallanes" },
+];
 ---
 
 <PageLayout
   title="HDRONES® Academia de Drones de Chile | Cursos Certificados DGAC"
-  description="Academia líder en formación de pilotos de drones en Chile. Obtén tu credencial DGAC y especialízate con nuestros cursos profesionales."
+  description="Academia lider en formacion de pilotos de drones en Chile. Obten tu credencial DGAC y especializate con nuestros cursos profesionales. Mas de 12 anos de trayectoria."
   lang="es"
   routeId="home"
 >
@@ -34,12 +128,12 @@ import logoSec from '@/assets/branding/logosec.png';
           </h1>
 
           <p class="text-xl md:text-2xl text-foreground-muted leading-relaxed mb-10 max-w-2xl lg:max-w-none">
-            Únete a nuestros cursos de drones, Obtén tu credencial DGAC, Aprende de drones y especialízate con los cursos profesionales certificados por la DGAC que tenemos para ti!
+            Unete a nuestros cursos de drones, <strong>Obten tu credencial DGAC</strong>, Aprende de drones y especializate con los cursos profesionales certificados por la DGAC que tenemos para ti!
           </p>
 
           <div class="flex flex-col sm:flex-row items-center lg:items-start gap-4">
-            <Button variant="primary" size="xl" href="/cursos" class="min-w-[280px] shadow-xl shadow-brand-500/20">
-              Información de Cursos de Drones
+            <Button variant="primary" size="xl" href="/cursos/" class="min-w-[280px] shadow-xl shadow-brand-500/20">
+              Informacion de Cursos de Drones
               <Icon name="arrow-right" size="sm" />
             </Button>
           </div>
@@ -49,14 +143,14 @@ import logoSec from '@/assets/branding/logosec.png';
         <div class="flex-shrink-0 w-full max-w-md lg:max-w-lg">
           <Image
             src={logoConAoc}
-            alt="HDRONES Academia de Drones de Chile - Empresa Aérea Certificada por la DGAC"
+            alt="HDRONES Academia de Drones de Chile - Empresa Aerea Certificada por la DGAC"
             class="w-full h-auto block dark:hidden"
             widths={[400, 600]}
             sizes="(max-width: 1024px) 400px, 600px"
           />
           <Image
             src={logoSec}
-            alt="HDRONES Academia de Drones de Chile - Empresa Aérea Certificada por la DGAC"
+            alt="HDRONES Academia de Drones de Chile - Empresa Aerea Certificada por la DGAC"
             class="w-full h-auto hidden dark:block"
             widths={[400, 600]}
             sizes="(max-width: 1024px) 400px, 600px"
@@ -66,12 +160,41 @@ import logoSec from '@/assets/branding/logosec.png';
     </div>
   </section>
 
-  <!-- ¿Por qué elegir nuestros cursos? -->
+  <!-- Certificacion DGAC -->
+  <section class="bg-brand-600 py-6">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-white text-center">
+        <Icon name="shield-check" size="md" class="text-white" />
+        <p class="text-lg md:text-xl font-bold uppercase tracking-wide">
+          Empresa Aerea certificada por la DGAC en Chile
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Descripcion de la Academia -->
   <section class="bg-background py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+          Cursos Profesionales de Drones en Chile <span class="text-brand-600">Capacitacion Certificada DGAC</span>
+        </h2>
+        <p class="text-lg md:text-xl text-foreground-muted leading-relaxed mb-8">
+          <strong class="text-foreground">Academia de Drones de Chile</strong> es la institucion lider en <strong class="text-foreground">formacion y asesoria de drones RPAS</strong>, capacitando a personas y empresas para dominar el uso profesional de aeronaves no tripuladas. Con mas de <strong class="text-foreground">12 anos de trayectoria</strong>, somos los pioneros en <strong class="text-foreground">capacitacion de drones en Chile</strong>, ofreciendo conocimientos avanzados que cumplen con la DGAC.
+        </p>
+        <p class="text-lg text-foreground-muted leading-relaxed">
+          Inscribete hoy y conviertete en un piloto de drones certificado con la primera y mejor formacion del pais.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que elegir nuestros cursos? -->
+  <section class="bg-background-secondary py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="text-center mb-12">
         <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-          ¿Por qué elegir nuestros cursos de drones?
+          Por que elegir nuestros cursos de drones?
         </h2>
       </div>
 
@@ -81,7 +204,7 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="shield-check" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Cursos de drones <strong class="text-foreground">certificados por la DGAC</strong> con acreditación oficial.</p>
+            <p class="text-foreground-muted">Cursos de drones <strong class="text-foreground">certificados por la DGAC</strong> con acreditacion oficial.</p>
           </div>
         </Card>
 
@@ -90,7 +213,7 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="plane" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Formación con <strong class="text-foreground">drones profesionales, industriales y militares</strong>.</p>
+            <p class="text-foreground-muted">Formacion con <strong class="text-foreground">drones profesionales, industriales y militares</strong>.</p>
           </div>
         </Card>
 
@@ -99,7 +222,7 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="joystick" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Capacitación para <strong class="text-foreground">pilotos de drones</strong> con instrucción práctica.</p>
+            <p class="text-foreground-muted">Capacitacion para <strong class="text-foreground">pilotos de drones</strong> con instruccion practica.</p>
           </div>
         </Card>
 
@@ -117,7 +240,7 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="id-card" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Asesoría completa para obtener tu <strong class="text-foreground">credencial de operador de drones</strong> en Chile.</p>
+            <p class="text-foreground-muted">Asesoria completa para obtener tu <strong class="text-foreground">credencial de operador de drones</strong> en Chile.</p>
           </div>
         </Card>
 
@@ -126,7 +249,7 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="radar" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Especialización avanzada en <strong class="text-foreground">teledetección, agricultura de precisión, seguridad, minería</strong> y más.</p>
+            <p class="text-foreground-muted">Especializacion avanzada en <strong class="text-foreground">teledeteccion, agricultura de precision, seguridad, mineria</strong> y mas.</p>
           </div>
         </Card>
 
@@ -135,13 +258,13 @@ import logoSec from '@/assets/branding/logosec.png';
             <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
               <Icon name="airplay" size="sm" class="text-brand-600" />
             </div>
-            <p class="text-foreground-muted">Facilitamos <strong class="text-foreground">RPAS (DRONES) para prácticas de vuelo</strong> en los cursos presenciales.</p>
+            <p class="text-foreground-muted">Facilitamos <strong class="text-foreground">RPAS (DRONES) para practicas de vuelo</strong> en los cursos presenciales.</p>
           </div>
         </Card>
       </div>
 
       <p class="text-center text-lg text-foreground-muted mt-10 max-w-3xl mx-auto">
-        Nuestros cursos de drones están disponibles en todo Chile, con programas diseñados para principiantes y pilotos experimentados que buscan profesionalizarse en la industria.
+        Nuestros cursos de drones estan disponibles en todo Chile, con programas disenados para principiantes y pilotos experimentados que buscan profesionalizarse en la industria.
       </p>
     </div>
   </section>
@@ -151,37 +274,263 @@ import logoSec from '@/assets/branding/logosec.png';
     <div class="absolute inset-0 bg-brand-500/5 pointer-events-none"></div>
     <div class="mx-auto max-w-6xl px-6 relative z-10 text-center">
       <p class="text-lg text-foreground-muted uppercase tracking-wider font-semibold mb-2">
-        Pilotos de Drones Certificados en Chile por HDRONES®
+        Pilotos de Drones Certificados en Chile por HDRONES
       </p>
-      <p class="text-foreground-muted text-xl mb-4">Somos más de</p>
+      <p class="text-foreground-muted text-xl mb-4">Somos mas de</p>
       <p class="font-display text-7xl md:text-8xl lg:text-9xl font-black text-brand-600 mb-6">
         <AnimatedCounter client:visible target={14863} duration={2500} separator="." />
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button variant="primary" size="lg" href="/sobre-nosotros">
-          Más sobre HDRONES
+        <Button variant="primary" size="lg" href="/sobre-nosotros/">
+          Mas sobre HDRONES
           <Icon name="arrow-right" size="sm" />
         </Button>
-        <Button variant="outline" size="lg" href="/contacto">
-          Contáctanos
+        <Button variant="outline" size="lg" href="/contacto/">
+          Contactanos
           <Icon name="mail" size="sm" />
         </Button>
       </div>
     </div>
   </section>
 
-  <!-- CTA de Inscripción -->
+  <!-- Calendario de Cursos -->
+  <section class="bg-brand-600 py-12 md:py-16">
+    <div class="mx-auto max-w-6xl px-6 text-center">
+      <Icon name="calendar-days" size="lg" class="text-white mb-4 mx-auto" />
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+        Calendario de Cursos
+      </h2>
+      <p class="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
+        Conoce nuestro calendario actualizado de capacitaciones de drones en todo Chile
+      </p>
+      <Button variant="outline" size="xl" href="/cursos/" class="bg-white text-brand-600 border-white hover:bg-brand-50">
+        Ver Calendario
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+
+  <!-- Cursos Destacados -->
+  <section class="bg-background py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          Cursos de Drones en Chile - <span class="text-brand-600">Certificados DGAC</span>
+        </h2>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto">
+          Explora nuestra oferta de cursos profesionales de drones con certificacion oficial.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredCourses.map((course) => (
+          <Card variant="outline" padding="none" hover class="overflow-hidden group">
+            <div class="p-6">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center">
+                  <Icon name={course.icon} size="md" class="text-brand-600" />
+                </div>
+                <div class="flex-1">
+                  {course.tag && (
+                    <Badge variant="brand" pill class="mb-2">
+                      <Icon name="calendar" size="xs" />
+                      <span>{course.tag}</span>
+                    </Badge>
+                  )}
+                  {course.offer && (
+                    <Badge variant="success" pill class="mb-2 ml-2">
+                      Oferta!
+                    </Badge>
+                  )}
+                </div>
+              </div>
+
+              <h3 class="font-display text-sm font-bold text-foreground mb-4 uppercase leading-tight line-clamp-3 group-hover:text-brand-600 transition-colors">
+                {course.title}
+              </h3>
+
+              {course.date && (
+                <div class="flex items-center gap-2 text-sm text-foreground-muted mb-2">
+                  <Icon name="calendar" size="xs" class="text-brand-500" />
+                  <span>{course.date}</span>
+                </div>
+              )}
+
+              <div class="flex items-center gap-2 text-sm text-foreground-muted mb-4">
+                <Icon name="users" size="xs" class="text-brand-500" />
+                <span>{course.slots}</span>
+              </div>
+
+              <div class="flex items-center gap-2 border-t border-border pt-4">
+                {course.originalPrice && (
+                  <span class="text-sm text-foreground-muted line-through">{course.originalPrice}</span>
+                )}
+                <span class="text-xl font-bold text-brand-600">{course.price}</span>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <Button variant="primary" size="lg" href="/cursos/">
+          Conoce todos los cursos
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario de Solicitud de Informacion + Info Lateral -->
+  <section class="bg-background-secondary py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Info lateral -->
+        <div class="flex flex-col justify-center">
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+            HDRONES
+          </h2>
+          <p class="text-xl text-brand-600 font-semibold mb-6">Dejamos lo convencional atras.</p>
+          <p class="text-lg text-foreground-muted leading-relaxed mb-6">
+            Especializate hoy junto a nosotros y aprende de drones de forma dinamica, presencial y online.
+          </p>
+          <p class="text-lg text-foreground-muted leading-relaxed mb-8">
+            Somos una empresa aerea certificada por la DGAC. Te esperamos en nuestro centro de entrenamiento de Drones, unico en Chile!
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 text-foreground-muted">
+              <Icon name="phone" size="sm" class="text-brand-600" />
+              <span>+569 9467 7613</span>
+            </div>
+            <div class="flex items-center gap-3 text-foreground-muted">
+              <Icon name="mail" size="sm" class="text-brand-600" />
+              <span>info@academiadronchile.cl</span>
+            </div>
+            <div class="flex items-center gap-3 text-foreground-muted">
+              <Icon name="clock" size="sm" class="text-brand-600" />
+              <span>Lun a Sab 09:00 a 18:00 hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div>
+          <Card variant="outline" padding="lg">
+            <h3 class="font-display text-2xl font-bold text-foreground mb-6">
+              Solicitar Informacion de Cursos
+            </h3>
+            <form id="info-form" class="space-y-4" action="https://formsubmit.co/info@academiadronchile.cl" method="POST">
+              <input type="hidden" name="_subject" value="Solicitud de informacion - HDRONES Web" />
+              <input type="hidden" name="_captcha" value="true" />
+              <input type="text" name="_honey" style="display:none" />
+
+              <Input
+                label="Nombre y Apellido"
+                name="nombre"
+                type="text"
+                required
+                autocomplete="name"
+              />
+
+              <Input
+                label="Email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+              />
+
+              <Input
+                label="Telefono"
+                name="telefono"
+                type="tel"
+                required
+                autocomplete="tel"
+              />
+
+              <Select
+                label="Region"
+                name="region"
+                required
+                options={regionOptions}
+                placeholder="Selecciona tu region..."
+              />
+
+              <Select
+                label="Curso de interes"
+                name="curso"
+                options={courseOptions}
+                placeholder="Selecciona un curso..."
+              />
+
+              <Textarea
+                label="Mensaje"
+                name="mensaje"
+                rows={4}
+                placeholder="Cuentanos que necesitas..."
+              />
+
+              <Button type="submit" variant="primary" fullWidth size="lg">
+                Enviar Solicitud
+                <Icon name="send" size="sm" />
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logos de Clientes -->
+  <section class="bg-background py-12 md:py-16 overflow-hidden">
+    <div class="mx-auto max-w-6xl px-6">
+      <p class="text-center text-sm text-foreground-muted uppercase tracking-wider font-semibold mb-8">
+        Empresas e instituciones que han confiado en HDRONES
+      </p>
+
+      <div class="relative">
+        <div class="flex animate-scroll gap-8 items-center">
+          {[...clientLogos, ...clientLogos].map((name) => (
+            <div class="flex-shrink-0 px-6 py-3 bg-secondary/50 rounded-lg border border-border/50 hover:border-brand-300 transition-colors">
+              <span class="text-sm font-medium text-foreground-muted whitespace-nowrap">{name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA de Inscripcion -->
   <CTA variant="invert" size="lg" maxWidth="xl">
-    <h2 slot="heading">Inscríbete hoy y conviértete en un piloto de drones certificado</h2>
-    <p slot="description">Con la primera y mejor formación del país. Cursos disponibles en todo Chile para principiantes y pilotos experimentados.</p>
+    <h2 slot="heading">Inscribete hoy y conviertete en un piloto de drones certificado</h2>
+    <p slot="description">Con la primera y mejor formacion del pais. Cursos disponibles en todo Chile para principiantes y pilotos experimentados.</p>
     <Fragment slot="actions">
-      <Button variant="primary" size="xl" href="/cursos" class="shadow-xl">
+      <Button variant="primary" size="xl" href="/cursos/" class="shadow-xl">
         Ver Cursos
         <Icon name="arrow-right" size="sm" />
       </Button>
-      <Button variant="outline" size="xl" href="/contacto">
-        Contáctanos
+      <Button variant="outline" size="xl" href="/contacto/">
+        Contactanos
       </Button>
     </Fragment>
   </CTA>
 </PageLayout>
+
+<style>
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+</style>

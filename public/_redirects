@@ -1,0 +1,13 @@
+# Netlify redirect rules for proper SPA-like routing
+# Ensure trailing slash consistency
+/cursos       /cursos/       301
+/contacto     /contacto/     301
+/sobre-nosotros /sobre-nosotros/ 301
+/asesoria-en-drones /asesoria-en-drones/ 301
+/blog         /blog/         301
+/en           /en/           301
+/en/courses   /en/courses/   301
+/en/contact   /en/contact/   301
+/en/about     /en/about/     301
+/en/blog      /en/blog/      301
+/en/consultancy /en/consultancy/ 301

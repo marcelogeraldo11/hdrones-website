@@ -15,6 +15,7 @@ export default defineConfig({
     }
   },
   site: process.env.SITE_URL || 'https://example.com',
+  trailingSlash: 'always',
 
   // i18n configuration
   i18n: {
